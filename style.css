@@ -1,0 +1,423 @@
+@font-face {
+  font-family: Fredoka;
+  src: url(art/font.ttf);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f2faff;
+  color: #133667;
+  font:
+    16px Fredoka,
+    sans-serif;
+}
+button,
+a {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+  border: 0;
+  background: none;
+  transition: transform 0.16s;
+}
+button:hover,
+a:hover {
+  transform: translateY(-3px);
+}
+header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#144297, #2089d6 70%, #79daf4);
+  color: white;
+}
+nav,
+main,
+.hero {
+  width: min(90%, 1140px);
+  margin: auto;
+  position: relative;
+}
+nav,
+.bar,
+nav b,
+.row,
+#filters,
+#count {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+nav {
+  height: 84px;
+  z-index: 2;
+}
+nav b {
+  margin-right: auto;
+  font-size: 25px;
+  gap: 9px;
+}
+nav img {
+  width: 44px;
+}
+.track,
+#sound {
+  border-radius: 30px;
+  background: #ffffff24;
+  padding: 11px 20px;
+}
+#sound {
+  width: 42px;
+  padding: 8px;
+  font: bold 22px sans-serif;
+}
+#sound[aria-pressed='true'] {
+  background: #fff;
+  color: #154892;
+}
+.hero {
+  height: 415px;
+  display: flex;
+  align-items: center;
+}
+.santa {
+  position: absolute;
+  bottom: -5%;
+  right: -3%;
+  width: 54%;
+  max-height: 110%;
+}
+.intro {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 54px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(46px, 5.65vw, 84px);
+  letter-spacing: -2px;
+  text-shadow: 0 5px #14429b66;
+}
+#caption {
+  font-size: 20px;
+  margin: 10px 0 14px;
+  color: #ddf8ff;
+}
+#count {
+  gap: 12px;
+  margin-bottom: 26px;
+}
+#count span {
+  font-size: 34px;
+  text-align: center;
+  min-width: 70px;
+  padding: 6px 10px 10px;
+  background: #103c964f;
+  border-radius: 16px;
+}
+small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.primary {
+  display: inline-block;
+  background: #ff4056;
+  color: white;
+  padding: 14px 27px;
+  border-radius: 32px;
+  box-shadow: 0 5px #c42347;
+  font-size: 19px;
+}
+.hill {
+  position: absolute;
+  bottom: -1px;
+  width: 100%;
+  height: 76px;
+}
+.star {
+  position: absolute;
+  pointer-events: none;
+}
+.bar,
+.row {
+  justify-content: space-between;
+}
+.bar {
+  margin: 22px 0 26px;
+}
+h2 {
+  font-size: 38px;
+  letter-spacing: -1px;
+}
+#filters {
+  gap: 6px;
+}
+#filters button {
+  padding: 10px 17px;
+  border-radius: 26px;
+  background: #e1effc;
+}
+#filters .active {
+  background: #215ec7;
+  color: white;
+}
+#cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.card {
+  overflow: hidden;
+  text-align: left;
+  background: white;
+  border-radius: 23px;
+  padding: 0;
+  box-shadow: 0 5px 0 #d9ebf7;
+  font-size: 21px;
+}
+.card:hover {
+  transform: translateY(-6px);
+}
+.pic {
+  display: grid;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 1.55;
+  background: radial-gradient(#ffffff55, transparent 75%), var(--color);
+  overflow: hidden;
+}
+.pic img {
+  position: absolute;
+  width: 43%;
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 7px 0 #10235322);
+}
+.pic img + img {
+  width: 23%;
+  right: 13%;
+  bottom: 11%;
+  transform: rotate(19deg);
+}
+.pic:before,
+.pic:after {
+  position: absolute;
+  content: '✦';
+  font-size: 32px;
+  color: #fff9;
+  left: 12%;
+  bottom: 20%;
+}
+.pic:after {
+  left: 77%;
+  bottom: 62%;
+  font-size: 22px;
+}
+.name {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.name i {
+  font: 14px sans-serif;
+  background: #e1f2ff;
+  color: #215ec7;
+  border-radius: 50%;
+  padding: 9px 10px 9px 12px;
+}
+footer {
+  text-align: center;
+  font: 13px sans-serif;
+  padding: 48px;
+}
+footer a {
+  text-decoration: underline;
+}
+dialog {
+  border: none;
+  border-radius: 26px;
+  background: #f2faff;
+  color: inherit;
+  text-align: center;
+  padding: 32px 20px;
+  width: min(94vw, 490px);
+}
+dialog::backdrop {
+  background: #061d51aa;
+  backdrop-filter: blur(6px);
+}
+dialog h2 {
+  font-size: 30px;
+  margin: 8px 20px;
+}
+.close {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  font: 32px sans-serif;
+}
+p {
+  margin: 14px auto;
+}
+#help {
+  font: 16px/1.35 sans-serif;
+}
+strong {
+  display: block;
+  font-size: 32px;
+  margin: 20px;
+}
+.row b {
+  display: block;
+  color: #1779bf;
+}
+section {
+  margin-top: 20px;
+}
+input {
+  width: 100%;
+}
+#board {
+  width: min(100%, 48vh);
+  margin: auto;
+  display: grid;
+  gap: 5px;
+  touch-action: none;
+}
+#board img {
+  width: 74%;
+  pointer-events: none;
+}
+#board > img {
+  width: 39%;
+  margin: 12px auto;
+}
+#board button {
+  display: grid;
+  place-items: center;
+  background: #d0e7ff;
+  border-radius: 12px;
+  aspect-ratio: 1;
+  padding: 0;
+  font-size: 26px;
+}
+#board .lit {
+  background: #ffce4c;
+}
+#board .done {
+  background: #8ceace;
+}
+canvas {
+  width: 100%;
+  border-radius: 18px;
+  touch-action: none;
+}
+@media (max-width: 950px) {
+  #cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+  .hero {
+    height: 380px;
+  }
+  .santa {
+    width: 56%;
+    right: -6%;
+  }
+}
+@media (max-width: 720px) {
+  nav {
+    height: 66px;
+    gap: 7px;
+  }
+  nav b {
+    font-size: 18px;
+    gap: 4px;
+  }
+  nav img {
+    width: 30px;
+  }
+  nav a {
+    display: none;
+  }
+  .track {
+    padding: 9px;
+    font-size: 14px;
+  }
+  .hero {
+    height: 492px;
+    justify-content: center;
+    align-items: start;
+    text-align: center;
+  }
+  .intro {
+    margin: 10px 0;
+  }
+  #caption {
+    font-size: 16px;
+    margin: 6px 0 10px;
+  }
+  #count {
+    justify-content: center;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  #count span {
+    font-size: 24px;
+    min-width: 56px;
+  }
+  small {
+    font-size: 10px;
+  }
+  .santa {
+    width: 356px;
+    max-width: 112%;
+    right: 50%;
+    transform: translateX(50%);
+    bottom: -15px;
+  }
+  .hill {
+    height: 42px;
+  }
+  .intro a {
+    font-size: 16px;
+    padding: 10px 22px;
+  }
+  .bar {
+    display: block;
+    margin: 10px 0 18px;
+  }
+  h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+  #filters button {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  #cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .card {
+    font-size: 16px;
+    border-radius: 16px;
+  }
+  .name {
+    padding: 12px 9px;
+  }
+  .name i {
+    display: none;
+  }
+  .pic {
+    aspect-ratio: 1.25;
+  }
+}

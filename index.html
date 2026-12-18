@@ -1,73 +1,70 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Santa Tracker</title>
-<style>
-* {box-sizing:border-box}
-body {margin:0; background:radial-gradient(ellipse at top,#135457,#081d2c 80%); color:#fffaf0; font:17px system-ui; min-height:100vh; display:grid; place-items:center}
-main {width:min(92vw,650px); padding:36px 0}
-header,footer {display:flex; align-items:center; justify-content:space-between; gap:12px}
-header {font-weight:700}
-button {background:#ffdb9a; color:#132d34; border:0; border-radius:24px; padding:12px 18px; font-weight:bold; cursor:pointer}
-article {margin:32px 0; background:#061d2b99; border:1px solid #ffffff30; padding:clamp(18px,5vw,40px); border-radius:24px}
-small,label {color:#99e6d2; font-size:14px}
-h1 {font: bold clamp(30px,6vw,48px) Georgia; margin:14px 0 28px}
-strong {display:block; font-size:clamp(23px,5.5vw,42px); font-variant-numeric:tabular-nums; color:#ffdb9a; margin:6px 0 26px}
-footer {border-top:1px solid #ffffff30; padding-top:20px; flex-wrap:wrap}
-input {width:100%; accent-color:#ffdb9a; margin:16px 0}
-</style>
-<main>
-<header>✴ Santa Tracker <button id="mode">Preview trip</button></header>
-<article>
-<small id="status"></small>
-<h1 id="location"></h1>
-<small id="event"></small>
-<strong id="timer"></strong>
-<footer><div><small>Gifts delivered</small><br><span id="total"></span></div>
-<div><small>Coordinates</small><br><span id="coords"></span></div></footer>
-</article>
-<section hidden>
-<label for="time">Preview time · UTC</label>
-<input type="range" id="time" min="0" step="1" value="65">
-</section>
-<small id="stamp"></small>
-</main>
-<script type="module">
-import {track, schedule} from './tracker.mjs'
-const get = id => document.getElementById(id)
-const slider = get('time')
-const stops = schedule(new Date().getUTCFullYear())
-const start = stops[0].departure
-slider.max = (stops.at(-1).arrival - start) / 60000
-let preview = false
-function render() {
-  const now = preview ? start + slider.valueAsNumber * 60000 : Date.now()
-  const s = track(now)
-  const flying = s.phase === 'flying'
-  const visiting = s.phase === 'delivering'
-  get('status').textContent = (preview ? 'Preview' : 'Simulation') + ' · ' + s.phase
-  get('location').textContent = flying ? s.current + ' → ' + s.next :
-    visiting ? 'Delivering in ' + s.current : 'At the North Pole'
-  get('event').textContent = flying ? 'Arrival in' :
-    visiting ? 'Departure for ' + s.next + ' in' : 'Launch for ' + s.next + ' in'
-  const seconds = Math.ceil(s.remaining / 1000)
-  const days = Math.floor(seconds / 86400)
-  const clock = [3600,60,1].map((unit,i) =>
-    String(Math.floor(seconds/unit) % (i ? 60 : 24)).padStart(2,'0')).join(':')
-  get('timer').textContent = (days ? days + 'd ' : '') + clock
-  get('total').textContent = s.delivered.toLocaleString()
-  get('coords').textContent = s.lat.toFixed(3) + '°, ' + s.lon.toFixed(3) + '°'
-  get('stamp').textContent = new Date(now).toUTCString()
-}
-get('mode').onclick = () => {
-  preview = !preview
-  slider.parentElement.hidden = !preview
-  get('mode').textContent = preview ? 'Use current time' : 'Preview trip'
-  render()
-}
-slider.oninput = render
-render()
-setInterval(render, 1000)
-</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Santa’s Village • Santa Tracker</title>
+<link rel="icon" href="art/1f385.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <nav>
+      <b><img src="art/1f385.svg" alt="" />Santa Tracker</b
+      ><a href="#games">Games</a><button class="track">Track Santa</button
+      ><button id="sound" aria-label="Toggle sound" aria-pressed="false">
+        ♫
+      </button>
+    </nav>
+    <div class="hero">
+      <div class="intro">
+        <h1>Santa’s Village</h1>
+        <div id="caption">Countdown to takeoff</div>
+        <div id="count"></div>
+        <a class="primary" href="#games">▶　Play games</a>
+      </div>
+      <img class="santa" src="art/santa.svg" alt="" />
+    </div>
+    <svg class="hill" viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path fill="#c2ecfc" d="M0 30Q190 0 520 50T1190 30Q1350 0 1440 10V80H0" />
+      <path
+        fill="#f2faff"
+        d="M0 18Q175 70 520 40T1050 44Q1250 69 1440 20V80H0"
+      />
+    </svg>
+  </header>
+  <main id="games">
+    <div class="bar">
+      <h2>Game room</h2>
+      <div id="filters"></div>
+    </div>
+    <div id="cards"></div>
+  </main>
+  <footer>
+    Graphics by <a href="https://github.com/twitter/twemoji">Twemoji</a> under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+  </footer>
+  <dialog id="flight">
+    <button class="close" aria-label="Close">×</button
+    ><small id="status"></small>
+    <h2 id="location"></h2>
+    <div id="event"></div>
+    <strong id="timer"></strong>
+    <div class="row">
+      <div>Gifts delivered<b id="total"></b></div>
+      <div>Coordinates<b id="coords"></b></div>
+    </div>
+    <section hidden>
+      <label for="time">Preview time · UTC</label
+      ><input type="range" id="time" min="0" step="1" value="65" />
+    </section>
+    <p id="stamp"></p>
+    <button class="primary" id="mode">Preview trip</button>
+  </dialog>
+  <dialog id="game">
+    <button class="close" aria-label="Close">×</button>
+    <h2 id="title"></h2>
+    <p id="help"></p>
+    <div id="board"></div>
+    <p id="score" aria-live="polite"></p>
+    <button class="primary" id="start">Start</button>
+  </dialog>
+  <script type="module" src="app.mjs"></script>
 </html>
